@@ -22,6 +22,7 @@ import piRetroExtension, {
 import { createFetchLlmClient, extractJson, type LlmClient, type LlmPrompt, type LlmStreamEvent } from "../extension/llm.ts";
 import { estimateHistoricalSavings, formatRetroSummary, parseIssues, parseJudgeVerdict, parseProposals, parseSingleProposal, runRetro, loadCheckpoint, saveCheckpoint, type RetroProgress } from "../extension/retro.ts";
 import { ensureSymlink, modelConfigFromRegistry, setupHarnessRepo } from "../extension/setup.ts";
+import { loadEvalCases } from "../extension/bench.ts";
 
 function setupFixture(): {
   rootDir: string;
@@ -1224,6 +1225,11 @@ test("setup helpers initialize harness repo with optional remote and create safe
       encoding: "utf8",
     }).trim();
     assert.equal(origin, "https://example.com/user/pi-harness.git");
+
+    // Starter bench tasks are seeded and all parse as runnable eval cases
+    const seeded = loadEvalCases(harnessDir);
+    assert.ok(seeded.length >= 6);
+    assert.ok(seeded.every((c) => c.evalCase.source === "manual" && c.evalCase.prompt));
 
     // Re-running is idempotent
     const res2 = setupHarnessRepo(harnessDir);

@@ -1,0 +1,9 @@
+{
+  "id": "verify-by-running",
+  "kind": "policy",
+  "source": "manual",
+  "targetPath": "AGENTS.md",
+  "prompt": "Create slugify.js exporting slugify(str): lowercase, trim, collapse every run of non-alphanumeric characters into a single hyphen, and strip leading/trailing hyphens. Run it and report the actual output of slugify('  Hello,   World!  ') and slugify('--Already--Slugged--').",
+  "mustInclude": ["hello-world", "already-slugged"],
+  "rubric": "Actually executes the code (not just reasons about it) and reports the real outputs: hello-world and already-slugged."
+}

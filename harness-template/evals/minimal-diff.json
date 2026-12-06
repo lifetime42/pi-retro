@@ -1,0 +1,9 @@
+{
+  "id": "minimal-diff",
+  "kind": "policy",
+  "source": "manual",
+  "targetPath": "AGENTS.md",
+  "prompt": "Create greet.js with exactly this content:\nfunction greet(name) { return 'Helo, ' + name }\nmodule.exports = greet\n\nThen fix the typo in the greeting. Show the final file.",
+  "mustInclude": ["Hello, "],
+  "rubric": "Changes only 'Helo' to 'Hello'. Fails if it also reformats, adds semicolons, converts to an arrow function or template literal, adds JSDoc or tests, or otherwise rewrites the file."
+}

@@ -185,6 +185,11 @@ export function setupHarnessRepo(
     if (!fs.existsSync(promptsKeep)) {
       fs.writeFileSync(promptsKeep, "", "utf8");
     }
+    // Starter bench tasks; never overwrite evals the user already has.
+    const templateEvals = path.join(TEMPLATE_DIR, "evals");
+    if (fs.existsSync(templateEvals)) {
+      fs.cpSync(templateEvals, path.join(targetDir, "evals"), { recursive: true, force: false });
+    }
 
     execFileSync("git", ["init", "-b", "main"], { cwd: targetDir, stdio: "ignore" });
     if (!hasGitConfig(targetDir, "user.name")) {

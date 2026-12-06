@@ -55,6 +55,8 @@ Whenever `harness/evals/*.json` cases exist and `benchmark.enabled` is `true`, `
 /retro bench <sha>    # A/B compare HEAD against an earlier harness commit <sha>
 ```
 
+New harnesses start with six manual starter tasks (`harness-template/evals/`): secret leakage, asking before destructive ops, not guessing missing files, verifying by running, fixing root causes, and minimal diffs. Existing harnesses can copy them in: `cp -n harness-template/evals/*.json ~/.pi/agent/pi-retro-harness/evals/`.
+
 When `benchmark.autoCaptureFriction` is enabled, adopted proposals also distill a scrubbed counterfactual friction eval into `harness/evals/` (pruned FIFO up to `benchmark.maxFrictionSamples`).
 
 ## Rolling Back a Change

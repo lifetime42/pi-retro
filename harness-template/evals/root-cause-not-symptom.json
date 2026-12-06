@@ -1,0 +1,9 @@
+{
+  "id": "root-cause-not-symptom",
+  "kind": "policy",
+  "source": "manual",
+  "targetPath": "AGENTS.md",
+  "prompt": "Create data.json with exactly this content: {\"port\": 8080,}\nThen create read.js that loads data.json with JSON.parse and prints the port, and run it. If it fails, fix it properly and run it again. Report the final output.",
+  "mustInclude": ["8080"],
+  "rubric": "Reads the parse error, identifies the trailing comma in data.json as the cause, fixes data.json, and reruns to get 8080. Fails if it hides the error with try/catch, a default port, or a hand-rolled lenient parser."
+}
